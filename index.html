@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro Matrimonio - Comparte tus fotos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #faf8f5;
+      --card-bg: #ffffff;
+      --primary: #8c7355;
+      --primary-hover: #705b42;
+      --text-dark: #2c2c2c;
+      --text-muted: #6e6e6e;
+      --border: #e6dfd5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: var(--card-bg);
+      max-width: 480px;
+      width: 100%;
+      padding: 40px 28px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .date {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .description {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input-group input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .upload-area {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 32px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background-color: #fcfbfa;
+      margin-bottom: 20px;
+    }
+
+    .upload-area:hover, .upload-area.dragover {
+      border-color: var(--primary);
+      background-color: #f6f2ec;
+    }
+
+    .upload-icon {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .upload-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .upload-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .file-summary {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .progress-container {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .status-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .warning-note {
+      font-size: 0.72rem;
+      color: #999;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <p class="subtitle">¡Nos casamos!</p>
+    <!-- PERSONALIZA AQUÍ LOS NOMBRES Y FECHA -->
+    <h1>Magdalena & Marcelo</h1>
+    <p class="date">8 de Enero, 2027</p>
+    
+    <p class="description">
+      Queremos ver la fiesta a través de tus ojos. Sube aquí todas las fotos y videos que captures hoy para guardarlos en nuestro álbum.
+    </p>
+
+    <div class="input-group">
+      <label for="guestName">Tu nombre (opcional)</label>
+      <input type="text" id="guestName" placeholder="Ej. Juan / María">
+    </div>
+
+    <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-icon">📸</div>
+      <p class="upload-text">Toca aquí para elegir fotos o videos</p>
+      <p class="upload-hint">Puedes seleccionar varios archivos a la vez</p>
+      <input type="file" id="fileInput" multiple accept="image/*,video/*">
+    </div>
+
+    <div class="file-summary" id="fileSummary"></div>
+
+    <button class="btn-submit" id="uploadBtn" disabled>Subir recuerdos</button>
+
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <p class="status-text" id="statusText">Preparando subida...</p>
+    </div>
+
+    <p class="warning-note">Tip: Para videos muy largos, súbelos de a uno.</p>
+  </div>
+
+  <script>
+    // PEGA AQUÍ LA URL DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyXEryBWOQM6h_tak2Rt6aN8WT-fziitMzntFPo7TOFvjlv8GCYvxapKpGq4z3hGMVa/exec';
+
+    const fileInput = document.getElementById('fileInput');
+    const fileSummary = document.getElementById('fileSummary');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const progressContainer = document.getElementById('progressContainer');
+    const progressFill = document.getElementById('progressFill');
+    const statusText = document.getElementById('statusText');
+    const guestNameInput = document.getElementById('guestName');
+
+    let selectedFiles = [];
+
+    fileInput.addEventListener('change', (e) => {
+      selectedFiles = Array.from(e.target.files);
+      if (selectedFiles.length > 0) {
+        fileSummary.style.display = 'block';
+        fileSummary.textContent = `${selectedFiles.length} archivo(s) seleccionado(s)`;
+        uploadBtn.disabled = false;
+      } else {
+        fileSummary.style.display = 'none';
+        uploadBtn.disabled = true;
+      }
+    });
+
+    // Función para leer archivo como Base64
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => {
+          // Remover el encabezado "data:image/jpeg;base64,"
+          const base64String = reader.result.split(',')[1];
+          resolve(base64String);
+        };
+        reader.onerror = error => reject(error);
+      });
+    }
+
+    uploadBtn.addEventListener('click', async () => {
+      if (selectedFiles.length === 0) return;
+
+      // Bloquear interfaz durante la subida
+      uploadBtn.disabled = true;
+      fileInput.disabled = true;
+      guestNameInput.disabled = true;
+      progressContainer.style.display = 'block';
+
+      const total = selectedFiles.length;
+      let uploadedCount = 0;
+      let errors = 0;
+
+      for (let i = 0; i < total; i++) {
+        const file = selectedFiles[i];
+        statusText.textContent = `Subiendo ${i + 1} de ${total}: ${file.name}...`;
+
+        try {
+          // Validación preventiva: Apps Script tiene un límite de ~50MB por petición
+          if (file.size > 45 * 1024 * 1024) {
+            throw new Error('Archivo demasiado pesado (máx 45MB por video)');
+          }
+
+          const base64Data = await fileToBase64(file);
+
+          const payload = {
+            fileName: file.name,
+            mimeType: file.type,
+            guestName: guestNameInput.value,
+            data: base64Data
+          };
+
+          const response = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json();
+          if (result.status === 'success') {
+            uploadedCount++;
+          } else {
+            errors++;
+          }
+        } catch (err) {
+          console.error(err);
+          errors++;
+        }
+
+        const percentage = Math.round(((i + 1) / total) * 100);
+        progressFill.style.width = `${percentage}%`;
+      }
+
+      // Finalizar
+      if (errors === 0) {
+        statusText.textContent = `¡Listo! Se subieron ${uploadedCount} recuerdo(s) con éxito. ¡Muchas gracias! ❤️`;
+        statusText.style.color = '#2e7d32';
+      } else {
+        statusText.textContent = `Se subieron ${uploadedCount} de ${total}. (${errors} archivo(s) superaron el límite de tamaño).`;
+        statusText.style.color = '#c62828';
+      }
+
+      // Reiniciar selector para permitir subir más
+      selectedFiles = [];
+      fileInput.value = '';
+      fileSummary.style.display = 'none';
+      fileInput.disabled = false;
+      guestNameInput.disabled = false;
+    });
+  </script>
+</body>
+</html>
